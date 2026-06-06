@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+   Aero.ai design system — "editorial civic-tech"
+   Warm paper ground · deep evergreen · sky blue · solar amber signal accent
+   Display: Fraunces (optical serif)  ·  UI/body: Public Sans  ·  Mono: JetBrains
+   =========================================================================== */
+
+@theme {
+  /* Brand */
+  --color-paper: #f6f3ea;
+  --color-paper-2: #efe9da;
+  --color-ink: #14241c;
+  --color-ink-soft: #41544a;
+
+  --color-evergreen: #0f3d2e;
+  --color-evergreen-600: #155640;
+  --color-evergreen-300: #7fc8a9;
+  --color-evergreen-100: #d6ecdf;
+
+  --color-sky: #2f6fb0;
+  --color-sky-300: #8fbbe0;
+  --color-sky-100: #dcebf7;
+
+  --color-solar: #f4b740;
+  --color-solar-600: #d99a1f;
+  --color-solar-100: #fbeec9;
+
+  /* Risk / priority scale */
+  --color-risk-low: #2f9e6b;
+  --color-risk-mid: #e8a93a;
+  --color-risk-high: #e07b39;
+  --color-risk-crit: #d2483f;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-card: 18px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* layered atmosphere: soft radial washes + faint grain */
+    background-image:
+      radial-gradient(900px 600px at 88% -8%, rgba(47, 111, 176, 0.10), transparent 60%),
+      radial-gradient(800px 520px at -5% 8%, rgba(15, 61, 46, 0.10), transparent 55%),
+      radial-gradient(700px 700px at 50% 120%, rgba(244, 183, 64, 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.04;
+  }
+  ::selection {
+    background: var(--color-solar);
+    color: var(--color-evergreen);
+  }
+  /* Refined scrollbar */
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(15, 61, 46, 0.25);
+    border-radius: 99px;
+    border: 3px solid var(--color-paper);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(15, 61, 46, 0.45); }
+}
+
+@layer components {
+  /* Faint paper grain overlay used on hero/section backgrounds */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(15, 61, 46, 0.10);
+    border-radius: var(--radius-card);
+    backdrop-filter: blur(6px);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 14px 40px -28px rgba(15, 61, 46, 0.55);
+  }
+
+  .card-tight {
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(15, 61, 46, 0.10);
+    border-radius: 14px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-evergreen-600);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.72rem 1.35rem;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--color-evergreen);
+    color: #f6f3ea;
+    box-shadow: 0 12px 26px -14px rgba(15, 61, 46, 0.9);
+  }
+  .btn-primary:hover { background: var(--color-evergreen-600); transform: translateY(-1px); }
+
+  .btn-solar {
+    background: var(--color-solar);
+    color: var(--color-evergreen);
+    box-shadow: 0 12px 26px -14px rgba(217, 154, 31, 0.95);
+  }
+  .btn-solar:hover { background: var(--color-solar-600); color: #fff; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--color-evergreen);
+    border-color: rgba(15, 61, 46, 0.18);
+  }
+  .btn-ghost:hover { background: #fff; border-color: rgba(15, 61, 46, 0.4); }
+
+  .link-underline {
+    background-image: linear-gradient(var(--color-solar), var(--color-solar));
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.2s ease;
+  }
+}
+
+/* Reveal-on-load staggering */
+@keyframes aero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { animation: aero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes aero-sweep {
+  from { stroke-dashoffset: var(--dash); }
+  to   { stroke-dashoffset: var(--dash-target); }
+}
+
+@keyframes aero-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.pulse-dot { animation: aero-pulse 1.8s ease-in-out infinite; }
+
+/* Leaflet must sit beneath our sticky nav */
+.leaflet-container { z-index: 0; font-family: var(--font-sans); background: #dfe7e3; }
+.leaflet-popup-content-wrapper { border-radius: 12px; }
